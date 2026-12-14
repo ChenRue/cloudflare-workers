@@ -1,0 +1,5 @@
+# 指向仓库外源码的软链只在本地生效，推上去会是坏链接
+sodamusic-share-resolver
+
+node_modules
+.DS_Store

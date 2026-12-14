@@ -58,12 +58,12 @@ Cloudflare 以单个 Worker 目录为部署单位：`wrangler.toml` 决定入口
 
 ## 模块与接口说明
 
-| 目录 | 说明 | 技术栈 |
+| 工程 | 说明 | 技术栈 |
 | --- | --- | --- |
-| `kv-manager` | 远程 KV 管理器：把 Cloudflare KV 包成带鉴权的 HTTP 接口，按 `<app>:` 前缀隔离，供 EdgeOne Pages 等项目跨平台读写 | Cloudflare Workers + KV |
-| `sodamusic-share-resolver` | 汽水音乐分享链接解析：代抓分享页、代理音频、`track_v2` 换完整版，前端同域托管（软链到 `MyProject/sodamusic-share-resolver/cloudflare-workers`） | Cloudflare Workers + Assets |
+| [kv-manager](kv-manager/README.md) | 远程 KV 管理器：把 Cloudflare KV 包成带鉴权的 HTTP 接口，按 `<app>:` 前缀隔离，供 EdgeOne Pages 等项目跨平台读写 | Cloudflare Workers + KV |
+| [sodamusic-share-resolver](https://github.com/ChenRue/sodamusic-share-resolver/tree/main/cloudflare-workers) | 汽水音乐分享链接解析：代抓分享页、代理音频、`track_v2` 换完整版，前端同域托管（软链到 `MyProject/sodamusic-share-resolver/cloudflare-workers`，源码在该仓库） | Cloudflare Workers + Assets |
 
-各工程的接口、配置与部署细节见其目录内的 README。
+各工程的接口、配置与部署细节见其目录内的 README，索引只负责导航，不放公共代码。
 
 ---
 

@@ -29,7 +29,7 @@
 
 ```text
 cloudflare-workers/
-├── kv-manager/                  # 远程 KV 管理器：HTTP 读写 Cloudflare KV
+├── kv-manager/                  # 独立仓库：远程 KV 管理器，HTTP 读写 Cloudflare KV
 │   ├── wrangler.toml            # Worker 配置：入口、KV 命名空间绑定
 │   ├── src/                     # Worker 源码，index.js 为入口
 │   ├── client/                  # 给其他项目复用的远程 KV 客户端
@@ -44,7 +44,7 @@ cloudflare-workers/
 
 ```text
 cloudflare-workers/
-└── <工程名>/                   # 全小写 kebab-case，软链名与工程名一致
+└── <工程名>/                   # 独立仓库，全小写 kebab-case，仓库名与目录名一致
     ├── wrangler.toml           # Worker 配置：入口、绑定、静态资源
     ├── src/                    # Worker 源码，index.js 为入口
     │   └── index.js
@@ -52,7 +52,7 @@ cloudflare-workers/
     └── README.md               # 该工程自己的说明
 ```
 
-Cloudflare 以单个 Worker 目录为部署单位：`wrangler.toml` 决定入口与绑定，命令必须在对应的子目录里执行。索引层不提供共享脚本与依赖，避免子工程之间互相耦合；软链目录由 `wrangler` 解析到真实路径后照常工作，只有 `[assets] directory` 这类相对路径要按真实目录计算。
+本目录只做导航：子工程各自成一个 GitHub 仓库，源码与提交历史都在自己的仓库里，索引仓库只提交本 README。Cloudflare 以单个 Worker 目录为部署单位，`wrangler.toml` 决定入口与绑定，命令必须在对应的子目录里执行；软链目录由 `wrangler` 解析到真实路径后照常工作，只有 `[assets] directory` 这类相对路径要按真实目录计算。
 
 ---
 
@@ -60,10 +60,10 @@ Cloudflare 以单个 Worker 目录为部署单位：`wrangler.toml` 决定入口
 
 | 工程 | 说明 | 技术栈 |
 | --- | --- | --- |
-| [kv-manager](kv-manager/README.md) | 远程 KV 管理器：把 Cloudflare KV 包成带鉴权的 HTTP 接口，按 `<app>:` 前缀隔离，供 EdgeOne Pages 等项目跨平台读写 | Cloudflare Workers + KV |
+| [kv-manager](https://github.com/ChenRue/kv-manager) | 远程 KV 管理器：把 Cloudflare KV 包成带鉴权的 HTTP 接口，按 `<app>:` 前缀隔离，供 EdgeOne Pages 等项目跨平台读写 | Cloudflare Workers + KV |
 | [sodamusic-share-resolver](https://github.com/ChenRue/sodamusic-share-resolver/tree/main/cloudflare-workers) | 汽水音乐分享链接解析：代抓分享页、代理音频、`track_v2` 换完整版，前端同域托管（软链到 `MyProject/sodamusic-share-resolver/cloudflare-workers`，源码在该仓库） | Cloudflare Workers + Assets |
 
-各工程的接口、配置与部署细节见其目录内的 README，索引只负责导航，不放公共代码。
+各工程的接口、配置与部署细节见其仓库内的 README，索引只负责导航，不放公共代码。
 
 ---
 
@@ -71,21 +71,20 @@ Cloudflare 以单个 Worker 目录为部署单位：`wrangler.toml` 决定入口
 
 **新增工程**
 
-1. 在源码项目的合适位置写 Worker 代码，保持自带 `wrangler.toml` 与 README
-2. 本目录下建软链，名字取工程名：
-
-```bash
-ln -s ../<源码项目>/cloudflare-workers <工程名>
-```
-
-3. 在该工程目录内部署，凭证用 `wrangler secret put` 写入：
+1. 在本目录下新建 `<工程名>/`，全小写 kebab-case，仓库名与目录名一致；若源码在别的项目里维护，则建同名软链指过去
+2. 内部放 `wrangler.toml`、`src/` 与 README，源码放 `src/`，凭证只走 secret
+3. 在该工程目录内初始化 git 并推送独立仓库，然后部署：
 
 ```bash
 cd <工程名>
+git init -b main
+git add -A && git commit -m "初始化<工程定位>"
+git remote add origin git@github.com:ChenRue/<工程名>.git
+git push -u origin main
 npx wrangler deploy
 ```
 
-4. 回到本 README 的「模块与接口说明」补一行
+4. 回到本 README 的「模块与接口说明」补一行，链接指向该工程的仓库地址
 
 **本地开发**
 

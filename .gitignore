@@ -1,5 +1,8 @@
 # 指向仓库外源码的软链只在本地生效，推上去会是坏链接
 sodamusic-share-resolver
 
+# 子工程各自独立成仓库，源码不入索引仓库
+kv-manager
+
 node_modules
 .DS_Store
